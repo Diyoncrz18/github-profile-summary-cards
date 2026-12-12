@@ -63,24 +63,6 @@ const getProfileDetailsSVG = function (
     return svgString;
 };
 
-const getProfileDateJoined = function (profileDetails: ProfileDetails): string {
-    const s = (unit: number) => {
-        return unit === 1 ? '' : 's';
-    };
-
-    const now = Date.now();
-    const created = new Date(profileDetails.createdAt);
-    const diff = new Date(now - created.getTime());
-    const years = diff.getUTCFullYear() - new Date(0).getUTCFullYear();
-    const months = diff.getUTCMonth() - new Date(0).getUTCMonth();
-    const days = diff.getUTCDate() - new Date(0).getUTCDate();
-    return years
-        ? `${years} year${s(years)} ago`
-        : months
-          ? `${months} month${s(months)} ago`
-          : `${days} day${s(days)} ago`;
-};
-
 const getProfileDetailsData = async function (
     username: string,
     token: string
@@ -107,7 +89,7 @@ const getProfileDetailsData = async function (
             index: 2,
             icon: Icon.CLOCK,
             name: 'JoinedAt',
-            value: `Joined GitHub ${getProfileDateJoined(profileDetails)}`
+            value: `Joined GitHub in ${new Date(profileDetails.createdAt).getUTCFullYear()}`
         }
     ];
 

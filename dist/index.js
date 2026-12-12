@@ -919,22 +919,6 @@ const getProfileDetailsSVG = function (title, contributionsData, userDetails, th
     const svgString = (0, profile_details_card_1.createDetailCard)(`${title}`, userDetails, contributionsData, (0, theme_1.resolveTheme)(themeName, override));
     return svgString;
 };
-const getProfileDateJoined = function (profileDetails) {
-    const s = (unit) => {
-        return unit === 1 ? '' : 's';
-    };
-    const now = Date.now();
-    const created = new Date(profileDetails.createdAt);
-    const diff = new Date(now - created.getTime());
-    const years = diff.getUTCFullYear() - new Date(0).getUTCFullYear();
-    const months = diff.getUTCMonth() - new Date(0).getUTCMonth();
-    const days = diff.getUTCDate() - new Date(0).getUTCDate();
-    return years
-        ? `${years} year${s(years)} ago`
-        : months
-            ? `${months} month${s(months)} ago`
-            : `${days} day${s(days)} ago`;
-};
 const getProfileDetailsData = function (username, token) {
     return __awaiter(this, void 0, void 0, function* () {
         const profileDetails = yield (0, profile_details_1.getProfileDetails)(username, token);
@@ -958,7 +942,7 @@ const getProfileDetailsData = function (username, token) {
                 index: 2,
                 icon: icon_1.Icon.CLOCK,
                 name: 'JoinedAt',
-                value: `Joined GitHub ${getProfileDateJoined(profileDetails)}`
+                value: `Joined GitHub in ${new Date(profileDetails.createdAt).getUTCFullYear()}`
             }
         ];
         // hard code here, cuz I'm lazy
@@ -3263,7 +3247,7 @@ const fetcher = (token, variables) => {
             company
             location
             websiteUrl
-            repositories(first: 1, privacy:PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+            repositories(first: 1, privacy:PUBLIC, ownerAffiliations: OWNER) {
               totalCount
             }
             contributionsCollection {
@@ -3314,7 +3298,7 @@ const coreFetcher = (token, variables) => {
             company
             location
             websiteUrl
-            repositories(first: 1, privacy:PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+            repositories(first: 1, privacy:PUBLIC, ownerAffiliations: OWNER) {
               totalCount
             }
         }

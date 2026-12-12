@@ -54,7 +54,7 @@ const fetcher = (token: string, variables: any) => {
             company
             location
             websiteUrl
-            repositories(first: 1, privacy:PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+            repositories(first: 1, privacy:PUBLIC, ownerAffiliations: OWNER) {
               totalCount
             }
             contributionsCollection {
@@ -110,7 +110,7 @@ const coreFetcher = (token: string, variables: any) => {
             company
             location
             websiteUrl
-            repositories(first: 1, privacy:PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+            repositories(first: 1, privacy:PUBLIC, ownerAffiliations: OWNER) {
               totalCount
             }
         }
